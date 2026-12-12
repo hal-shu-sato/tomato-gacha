@@ -57,11 +57,11 @@ module.exports = {
     }
   },
   help(Discord) {
-    return new Discord.MessageEmbed()
+    return new Discord.EmbedBuilder()
       .setTitle("原神祈願 提供割合")
-      .addField("基礎出現確率", "☆5: 0.600%\n☆4: 5.100%\n☆3: 94.300%", true)
-      .addField("☆4天井出現確率", "不明", true)
-      .addField("☆5天井出現確率", "☆5: 100.000%", true)
-      .addField("ピックアップ確率", "50.000%", true);
+      .addFields({ name: "基礎出現確率", value: "☆5: 0.600%\n☆4: 5.100%\n☆3: 94.300%", inline: true })
+      .addFields({ name: "☆4天井出現確率", value: "不明", inline: true })
+      .addFields({ name: "☆5天井出現確率", value: "☆5: 100.000%", inline: true })
+      .addFields({ name: "ピックアップ確率", value: "50.000%", inline: true });
   },
 };

@@ -70,11 +70,11 @@ module.exports = {
     }
   },
   help(Discord) {
-    return new Discord.MessageEmbed()
+    return new Discord.EmbedBuilder()
       .setTitle("プラチナトマトガシャ 提供割合")
-      .addField("トマトガシャ", "SSレア: 3.000%\nSレア: 12.000%\nレア: 85.000%", true)
-      .addField("トマトSレア以上確定ガシャ", "SSレア: 3.000%\nSレア: 97.000%", true)
-      .addField("トマトフェスガシャ", "SSレア: 6.000%\nSレア: 12.000%\nレア: 82.000%", true)
-      .addField("トマトフェスSレア以上確定ガシャ", "SSレア: 6.000%\nSレア: 94.000%", true);
+      .addFields({ name: "トマトガシャ", value: "SSレア: 3.000%\nSレア: 12.000%\nレア: 85.000%", inline: true })
+      .addFields({ name: "トマトSレア以上確定ガシャ", value: "SSレア: 3.000%\nSレア: 97.000%", inline: true })
+      .addFields({ name: "トマトフェスガシャ", value: "SSレア: 6.000%\nSレア: 12.000%\nレア: 82.000%", inline: true })
+      .addFields({ name: "トマトフェスSレア以上確定ガシャ", value: "SSレア: 6.000%\nSレア: 94.000%", inline: true });
   },
 };
