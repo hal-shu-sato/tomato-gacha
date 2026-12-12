@@ -18,7 +18,7 @@ Engilsh version is [here](https://github.com/hal-shu-sato/tomato-gacha/blob/main
 以下の環境変数を設定してください。
 
 - DISCORD_TOKEN：BOT のトークン
-- PREFIX：BOT のコマンドのプレフィックス
+- COMMAND_PREFIX：BOT のコマンドのプレフィックス
 - SERVER：絵文字のあるサーバー ID
 - SSR：SSR の絵文字 ID
 - SR：SR の絵文字 ID
