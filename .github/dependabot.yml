@@ -25,3 +25,7 @@ updates:
     # 公開直後の版は乗っ取りに気づかれる前のことがあるので、自動マージの前に寝かせる
     cooldown:
       default-days: 3
+    # npm 側と同じく minor までを 1 本にまとめ、同時に開く自動マージの PR を減らす
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
