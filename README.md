@@ -23,6 +23,7 @@ Set the following environment variables.
 - SSR: Emoji ID of SSR
 - SR: Emoji ID of SR
 - C: Emoji ID of C
+- HEALTHCHECK_URL (optional): URL the bot requests every 5 minutes while it is connected to Discord, for a dead man's switch monitor such as Healthchecks.io
 
 ## pnpm
 

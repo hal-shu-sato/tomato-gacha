@@ -93,9 +93,18 @@ const userSays = async (content, where = { channel_id: TEXT_CHANNEL, guild_id: G
   return { sent, call };
 };
 
+const healthcheck = http.createServer((req, res) => {
+  healthcheck.emit("ping", req.url);
+  res.end("OK");
+});
+const pinged = once(healthcheck, "ping", { signal: AbortSignal.timeout(3000) });
+
 before(async () => {
   discordApi.listen(0, "127.0.0.1");
   await once(discordApi, "listening");
+  healthcheck.listen(0, "127.0.0.1");
+  await once(healthcheck, "listening");
+  process.env.HEALTHCHECK_URL = `http://127.0.0.1:${healthcheck.address().port}/ping/tomato`;
   client.rest.options.api = `http://127.0.0.1:${discordApi.address().port}/api`;
   client.rest.setToken(TOKEN);
 
@@ -118,6 +127,7 @@ before(async () => {
 after(async () => {
   await client.destroy();
   discordApi.close();
+  healthcheck.close();
   assert.deepStrictEqual(blockedConnections, []);
 });
 
@@ -134,6 +144,11 @@ test("起動すると「プラチナトマトガシャ」をプレイ中と表�
   const [activity] = client.user.presence.activities;
   assert.strictEqual(activity.name, "プラチナトマトガシャ");
   assert.strictEqual(activity.type, Discord.ActivityType.Playing);
+});
+
+test("HEALTHCHECK_URL を設定すると、Discord につながった時点で死活監視へ知らせる", async () => {
+  const [url] = await pinged;
+  assert.strictEqual(url, "/ping/tomato");
 });
 
 const BELOW = -1e-9;

@@ -17,9 +17,22 @@ const prefix = process.env.COMMAND_PREFIX;
 const tomato = require("./modules/tomato");
 const genshin = require("./modules/genshin");
 
+// プロセスが落ちたときだけでなく、Discord との接続が切れて固まったときにも気づけるよう、
+// つながっている間だけ外の死活監視へ知らせ、便りが途絶えたら向こうで鳴らしてもらう
+const HEARTBEAT_INTERVAL_MS = 5 * 60 * 1000;
+const heartbeat = () => {
+  const url = process.env.HEALTHCHECK_URL;
+  if (!url || !client.isReady()) return;
+  fetch(url, { signal: AbortSignal.timeout(10000) }).catch((error) =>
+    logger.warn(`死活監視に知らせられませんでした: ${error.message}`),
+  );
+};
+
 client.on(Discord.Events.ClientReady, () => {
   client.user.setActivity("プラチナトマトガシャ");
   console.log(`Logged in as ${client.user.tag}!`);
+  heartbeat();
+  setInterval(heartbeat, HEARTBEAT_INTERVAL_MS).unref();
 });
 
 client.on(Discord.Events.MessageCreate, async (message) => {
