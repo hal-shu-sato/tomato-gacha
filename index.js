@@ -59,4 +59,7 @@ client.on("message", async (message) => {
   }
 });
 
-client.login();
+// テストから Discord につながずに組み立てだけを確かめるため、直接起動したときだけログインする
+if (require.main === module) client.login();
+
+module.exports = client;
