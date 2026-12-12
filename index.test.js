@@ -25,7 +25,7 @@ const GUILD = "200";
 const TEXT_CHANNEL = "300";
 const DM_CHANNEL = "500";
 Object.assign(process.env, {
-  PREFIX: "!",
+  COMMAND_PREFIX: "!",
   TOMATO_SERVER: GUILD,
   TOMATO_SSR: "601",
   TOMATO_SR: "602",

@@ -13,7 +13,7 @@ const client = new Discord.Client({
 const log4js = require("log4js");
 const logger = log4js.getLogger();
 logger.level = "debug";
-const prefix = process.env.PREFIX;
+const prefix = process.env.COMMAND_PREFIX;
 const tomato = require("./modules/tomato");
 const genshin = require("./modules/genshin");
 

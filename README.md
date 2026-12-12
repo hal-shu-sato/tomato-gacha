@@ -18,7 +18,7 @@ Tomato Gacha
 Set the following environment variables.
 
 - DISCORD_TOKEN: Token of the bot
-- PREFIX: Command's prefix of the bot
+- COMMAND_PREFIX: Command's prefix of the bot
 - SERVER: Server ID where emojis are
 - SSR: Emoji ID of SSR
 - SR: Emoji ID of SR
