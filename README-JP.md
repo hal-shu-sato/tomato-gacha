@@ -23,6 +23,7 @@ Engilsh version is [here](https://github.com/hal-shu-sato/tomato-gacha/blob/main
 - SSR：SSR の絵文字 ID
 - SR：SR の絵文字 ID
 - C：C の絵文字 ID
+- HEALTHCHECK_URL（任意）：Discord につながっている間、5 分ごとに叩く死活監視の URL（Healthchecks.io など、便りが途絶えたら知らせるサービス）
 
 ## pnpm
 
