@@ -1,5 +1,6 @@
 {
-  "plugins": ["prettier-plugin-packagejson"],
+  "plugins": ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-packagejson"],
+  "importOrder": ["<BUILTIN_MODULES>", "", "<THIRD_PARTY_MODULES>", "", "^[.]"],
   "overrides": [
     {
       "files": ["*.json"],
@@ -7,7 +8,9 @@
     },
     {
       "files": ["*"],
-      "options": { "printWidth": 120 }
+      "options": {
+        "printWidth": 120
+      }
     }
   ]
 }
